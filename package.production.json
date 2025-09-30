@@ -1,0 +1,10 @@
+{
+  "name": "resume-fact-check",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node dist/server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
