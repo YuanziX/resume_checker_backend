@@ -21,6 +21,15 @@ validateEnvironment();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// cors
+app.use(
+  cors({
+    origin: "*",
+    methods: ["GET", "POST"],
+    allowedHeaders: ["Content-Type"],
+  })
+);
+
 // Trust proxy (important for rate limiting behind reverse proxies)
 app.set("trust proxy", 1);
 
@@ -38,12 +47,6 @@ app.use(helmet());
 app.use(compression());
 app.use(morgan("combined"));
 app.use(limiter);
-app.use(
-  cors({
-    origin: process.env.CORS_ORIGIN || "http://localhost:3000",
-    credentials: true,
-  })
-);
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 

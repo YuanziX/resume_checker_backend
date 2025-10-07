@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from "express";
 import { parsePdf } from "../utils/pdfProcessor";
 import { TextChunker } from "../utils/textChunker";
-import { GeminiFactChecker } from "../services/geminiService";
+import { GeminiFactChecker } from "../services/gemini.service";
 import dotenv from "dotenv";
 dotenv.config();
 
